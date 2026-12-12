@@ -1,6 +1,11 @@
+
 # Synthetic Seismic Shingling Dataset (M1)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127739.svg)](https://doi.org/10.5281/zenodo.25127739)
+
 A reference-labeled synthetic seismic dataset with a conventional binary Fuzzy C-Means (FCM) clustering baseline in MATLAB.
+
+**Latest archived version:** v2.0.2 — December 12, 2026.
 
 ## 1. Overview
 
@@ -34,7 +39,7 @@ Reference class labels are not used to fit the clusters. After clustering, the t
 - Image Processing Toolbox
 - Fuzzy Logic Toolbox
 
-Download the repository, extract it if necessary, and set the MATLAB Current Folder to the directory containing the MATLAB script and both MAT files. Open the supplied FCM script and click **Run**. Ensure that the filenames in its `load` commands match the downloaded MAT files.
+Download the repository, extract it if necessary, and set the MATLAB Current Folder to the directory containing the MATLAB script and both MAT files. Open `FCM_Binary_M1.m` and click **Run**. Ensure that the filenames in its `load` commands match the downloaded MAT files.
 
 ## 5. Results
 
@@ -52,10 +57,20 @@ This release provides geological model M1 and a representative binary FCM implem
 
 ## 7. Access and citation
 
-- GitHub: https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset
-- Earlier M1–M2 Zenodo archive: https://doi.org/10.5281/zenodo.23883220
+The dataset and MATLAB implementation are publicly available through GitHub and permanently archived on Zenodo.
 
-The earlier DOI identifies the previously archived materials and should not be assumed to identify this updated M1/FCM release. For scholarly use, cite the Zenodo version corresponding to the files used in your experiments.
+| Archive | Version | DOI |
+|---|---|---|
+| M1 dataset and binary FCM baseline | v2.0.2 | [10.5281/zenodo.25127739](https://doi.org/10.5281/zenodo.25127739) |
+| All archived versions | Concept DOI | [10.5281/zenodo.23883219](https://doi.org/10.5281/zenodo.23883219) |
+| Earlier M1–M2 dataset | v1.0.1 | [10.5281/zenodo.23883220](https://doi.org/10.5281/zenodo.23883220) |
+
+- GitHub repository: https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset
+- Archived GitHub release: https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset/releases/tag/v2.0.2
+
+For reproducible scholarly use, cite the version-specific DOI corresponding to the files used in your experiments.
+
+The concept DOI represents all archived versions and resolves to the latest published version.
 
 ## 8. License, reuse, and citation
 
@@ -68,11 +83,32 @@ See [LICENSE.md](LICENSE.md) for the applicable license terms.
 
 If you use this dataset, reference labels, MATLAB implementation, or associated materials in academic research, publications, theses, or derivative studies, please cite the corresponding Zenodo release using its DOI and acknowledge the original author, Musab Alsheikh.
 
+**Recommended citation (APA):**
+
+Alsheikh, M. (2026). *Synthetic Seismic Shingling Dataset (M1) with Binary Fuzzy C-Means Clustering* (Version v2.0.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25127739
+
+**BibTeX:**
+
+```bibtex
+@software{Alsheikh2026Shingling,
+  author    = {Alsheikh, Musab},
+  title     = {Synthetic Seismic Shingling Dataset (M1) with
+               Binary Fuzzy C-Means Clustering},
+  year      = {2026},
+  version   = {v2.0.2},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25127739},
+  url       = {https://doi.org/10.5281/zenodo.25127739}
+}
+```
+
 Standardized citation metadata is provided in [CITATION.cff](CITATION.cff).
 
 ## 9. Contact
 
 **Musab Alsheikh**  
+King Fahd University of Petroleum and Minerals (KFUPM)  
+ORCID: https://orcid.org/0009-0004-1452-0637  
 GitHub: https://github.com/MusabAlsheikh
 
 **Keywords:** Seismic shingling; synthetic seismic data; fuzzy C-means; clustering; first arrivals; MATLAB; geophysical signal processing.
