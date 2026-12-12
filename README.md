@@ -1,137 +1,80 @@
-# Synthetic Seismic Shingling Dataset (M1–M2)
+# Synthetic Seismic Shingling Dataset (M1)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23883220.svg)](https://doi.org/10.5281/zenodo.23883220)
-
-**A reference-labeled synthetic seismic dataset for shingling detection and classification.**
+A reference-labeled synthetic seismic dataset with a conventional binary Fuzzy C-Means (FCM) clustering implementation in MATLAB.
 
 ## 1. Overview
 
-Seismic shingling is a characteristic first-arrival response associated with complex near-surface velocity structures. The presence of shingling can complicate seismic first-arrival interpretation and affect subsequent seismic data processing.
+Seismic shingling is a characteristic first-arrival response associated with near-surface velocity structures that can complicate seismic first-arrival interpretation. This repository provides a representative synthetic dataset from geological model M1 and a baseline implementation for investigating shingling separability using unsupervised clustering.
 
-This repository provides **89 synthetic seismic shot gathers generated from two geological models (M1 and M2)**. Each shot gather is assigned a reference label identifying the presence or absence of seismic shingling.
+## 2. Dataset
 
-The dataset is intended to support research on seismic shingling detection and classification using signal processing, machine learning, and deep learning methodologies.
-
-## 2. Dataset Description
-
-The dataset consists of 89 reference-labeled synthetic seismic shot gathers distributed across two geological models.
-
-| Geological Model | Non-Shingled | Shingled | Total |
-|:---:|---:|---:|---:|
+| Geological model | Non-Shingled (0) | Shingled (1) | Total |
+|---|---:|---:|---:|
 | M1 | 25 | 20 | 45 |
-| M2 | 29 | 15 | 44 |
-| **Total** | **54** | **35** | **89** |
 
-The two geological models provide different near-surface seismic responses, allowing researchers to investigate the identification and classification of shingling characteristics under varying geological conditions.
+The binary reference labels are based on visual inspection of the seismic shot gathers.
 
-## 3. Reference Labels
+## 3. Repository contents
 
-Each seismic shot gather is assigned one of two reference classes.
-
-| Class | Description |
+| File | Description |
 |---|---|
-| Non-Shingled | A seismic shot gather without the characteristic shingling response. |
-| Shingled | A seismic shot gather exhibiting the characteristic shingling response in the first-arrival region. |
+| `Shingling_Model_1.mat` | Synthetic seismic shot gathers from M1. |
+| `Shingling_Labels_Eye_1.mat` | Shot identifiers and binary reference labels (`shot_names` and `hard_labels`). |
+| `FCM_Binary_M1.m` | Conventional binary FCM implementation. |
+| `FCM_Binary_M1.png` | FCM memberships and predicted-versus-reference labels. |
+| `README.md` | Dataset documentation and execution instructions. |
 
-The reference labels can be used to train and evaluate supervised classification methods and to assess the separability of shingled and non-shingled seismic responses.
+## 4. Methodology
 
-## 4. Potential Research Applications
+Each shot gather is normalized using `mat2gray`, resized to 300 × 300 pixels using `imresize`, and vectorized. Conventional FCM is then applied to the resulting feature matrix.
 
-The dataset can support research involving:
+| Parameter | Value |
+|---|---|
+| Number of clusters | 2 |
+| Fuzzification exponent | 2.0 |
+| Maximum iterations | 100 |
+| Minimum objective improvement | 10⁻⁵ |
+| Random seed | 42 (Twister) |
 
-- Automatic seismic shingling detection and classification.
-- Seismic first-arrival response analysis.
-- Signal processing and seismic image analysis.
-- Machine learning and deep learning classification.
-- Evaluation of classification methods across two geological models.
-- Investigation of classification generalization under different near-surface conditions.
+Reference class labels are not used to fit the clusters. After clustering, the two possible mappings between cluster identities and reference classes are compared, and the mapping with higher agreement is selected. The reported agreement is therefore a within-model, post-alignment measure, not independent test accuracy.
 
-## 5. Dataset Access
+## 5. Requirements and execution
 
-The dataset is publicly available through GitHub and Zenodo.
+- MATLAB R2024b
+- Image Processing Toolbox
+- Fuzzy Logic Toolbox
 
-**GitHub Repository:**  
-https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset
+Download the repository, place all files in the same directory, and set that directory as the MATLAB Current Folder. Run:
 
-**Zenodo Record:**  
-https://zenodo.org/records/23883220
-
-**DOI:**  
-https://doi.org/10.5281/zenodo.23883220
-
-**GitHub Releases:**  
-https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset/releases
-
-For reproducibility, researchers are encouraged to download the archived dataset version from Zenodo.
-
-## 6. How to Cite
-
-If you use this dataset in a journal article, conference paper, thesis, dissertation, or other scholarly publication, please cite its Zenodo record.
-
-### Recommended Citation
-
-Alsheikh, M. (2026). *Synthetic Seismic Shingling Dataset (M1–M2)* [Data set]. Zenodo. https://doi.org/10.5281/zenodo.23883220
-
-**Note:** Confirm the creator names and registered title against the official Zenodo citation before using this reference in a publication.
-
-### BibTeX Citation
-
-Copy the following entry into your LaTeX bibliography file (`.bib`):
-
-```bibtex
-@dataset{Alsheikh2026SeismicShingling,
-  author    = {Alsheikh, Musab},
-  title     = {Synthetic Seismic Shingling Dataset (M1--M2)},
-  year      = {2026},
-  publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23883220},
-  url       = {https://doi.org/10.5281/zenodo.23883220},
-  note      = {89 reference-labeled synthetic seismic shot gathers from two geological models}
-}
+```matlab
+FCM_Binary_M1
 ```
 
-### LaTeX Citation
+The script reports within-model agreement and generates one figure containing two subplots: fuzzy class memberships and predicted versus reference labels.
 
-To cite this dataset in a LaTeX manuscript, use:
+## 6. Representative results
 
-```latex
-\cite{Alsheikh2026SeismicShingling}
-```
+The reported run achieved 60.00% agreement (27 of 45 shot gathers). The memberships are nearly uniform around 0.5, indicating weak class separability for this model under the selected FCM configuration. The membership axis is automatically scaled to reveal small numerical variations; these variations should not be interpreted as strong separation.
 
-### DOI Badge
+![Binary FCM memberships and predicted versus reference labels for M1](FCM_Binary_M1.png)
 
-To display the DOI badge in another Markdown document, use:
+## 7. Data availability and citation
 
-```markdown
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23883220.svg)](https://doi.org/10.5281/zenodo.23883220)
-```
+This release provides M1 and a representative binary FCM baseline only. It does not include the complete multi-model dataset or all implementations used in the associated research.
 
-For additional citation formats, visit the Zenodo record and use its citation export options.
+- GitHub: https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset
+- Earlier M1–M2 Zenodo archive: https://doi.org/10.5281/zenodo.23883220
 
-## 7. Versioning
+For scholarly use, cite the specific archived version used in your experiments. The DOI above identifies the earlier archive as described in the previous repository documentation; the DOI for this M1 baseline should be added once the new Zenodo version is published.
 
-The dataset is maintained through versioned GitHub releases archived by Zenodo.
+## 8. License and reuse
 
-Each release represents a specific version of the publicly available M1–M2 dataset and its associated documentation.
-
-Researchers should cite the archived version used in their experiments to support reproducibility.
-
-## 8. License and Reuse
-
-The dataset is distributed under the license specified in the repository and associated Zenodo record.
-
-Users should review the applicable license terms before reusing, modifying, or redistributing the dataset.
-
-Academic users are encouraged to cite the dataset DOI in publications that use the seismic data or reference labels.
+Consult the applicable license in the corresponding archived release before reuse or redistribution. Academic users are encouraged to cite the dataset and implementation used in their work.
 
 ## 9. Contact
 
-**Repository Maintainer:** Musab Alsheikh
+**Musab Alsheikh**
 
-**GitHub:** https://github.com/MusabAlsheikh
+GitHub: https://github.com/MusabAlsheikh
 
-For questions concerning the dataset, reference labels, or potential research applications, please contact the repository maintainer through GitHub.
-
----
-
-**Keywords:** Seismic shingling; synthetic seismic data; first arrivals; near-surface geology; seismic classification; machine learning; deep learning; geophysical signal processing.
+**Keywords:** Seismic shingling, synthetic seismic data, fuzzy c-means, unsupervised clustering, first arrivals, geophysical signal processing, MATLAB.
