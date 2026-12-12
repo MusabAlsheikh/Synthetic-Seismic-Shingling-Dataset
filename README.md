@@ -59,7 +59,12 @@ The earlier DOI identifies the previously archived materials and should not be a
 
 ## 8. License and reuse
 
-Consult the applicable license terms associated with the released materials before reuse or redistribution. Please acknowledge the dataset and implementation in scholarly work that uses them.
+- Dataset, reference labels, figures, and documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- MATLAB source code: [MIT License](https://opensource.org/license/mit).
+
+See [LICENSE.md](LICENSE.md) for details.
+
+Please acknowledge the dataset and implementation in scholarly work that uses them.
 
 ## 9. Contact
 
