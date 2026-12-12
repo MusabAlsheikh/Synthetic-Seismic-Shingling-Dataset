@@ -6,7 +6,7 @@ authors:
     given-names: "Musab"
     orcid: "https://orcid.org/0009-0004-1452-0637"
     affiliation: "King Fahd University of Petroleum and Minerals"
-version: "2.0.0"
+version: "2.0.1"
 type: software
 repository-code: "https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset"
 license:
