@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this dataset or MATLAB implementation in your research, please cite this work using the corresponding Zenodo release DOI."
+title: "Synthetic Seismic Shingling Dataset (M1) with Binary Fuzzy C-Means Clustering"
+authors:
+  - family-names: "Alsheikh"
+    given-names: "Musab"
+    orcid: "https://orcid.org/0009-0004-1452-0637"
+    affiliation: "King Fahd University of Petroleum and Minerals"
+version: "2.0.0"
+type: software
+repository-code: "https://github.com/MusabAlsheikh/Synthetic-Seismic-Shingling-Dataset"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - Seismic shingling
+  - Synthetic seismic data
+  - Fuzzy C-Means
+  - Seismic signal processing
+  - First-arrival picking
+  - Machine learning
+  - MATLAB
