@@ -57,14 +57,18 @@ This release provides geological model M1 and a representative binary FCM implem
 
 The earlier DOI identifies the previously archived materials and should not be assumed to identify this updated M1/FCM release. For scholarly use, cite the Zenodo version corresponding to the files used in your experiments.
 
-## 8. License and reuse
+## 8. License, reuse, and citation
 
 - Dataset, reference labels, figures, and documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - MATLAB source code: [MIT License](https://opensource.org/license/mit).
 
-See [LICENSE.md](LICENSE.md) for details.
+See [LICENSE.md](LICENSE.md) for the applicable license terms.
 
-Please acknowledge the dataset and implementation in scholarly work that uses them.
+### Academic citation
+
+If you use this dataset, reference labels, MATLAB implementation, or associated materials in academic research, publications, theses, or derivative studies, please cite the corresponding Zenodo release using its DOI and acknowledge the original author, Musab Alsheikh.
+
+Standardized citation metadata is provided in [CITATION.cff](CITATION.cff).
 
 ## 9. Contact
 
