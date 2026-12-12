@@ -42,7 +42,9 @@ The baseline obtained 60.00% within-model agreement (27 of 45 shot gathers). The
 
 Memberships are nearly uniform around 0.5, indicating weak separation under this baseline. Automatic axis scaling reveals small variations without changing the underlying membership values. The reported agreement is based on post-clustering alignment on the same dataset and is not independent test accuracy.
 
-The experimental figure is supplied alongside the MATLAB script.
+![Binary FCM clustering results for geological model M1](FCM_Binary_M1.png)
+
+**Figure 1.** FCM class memberships and comparison of predicted and reference binary labels for geological model M1.
 
 ## 6. Scope
 
